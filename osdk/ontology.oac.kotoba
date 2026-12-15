@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-real-estate
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.realestatelistings.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-real-estate")
+  (:iri-base "https://itonami.cloud/ns/real-estate-listings#")
+
+  (class :real-estate-listings/PropertyListing
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-listings/DomainGovernedArtifact])
+    (:primary-key :real-estate-listings/entityId)
+    (:required [:real-estate-listings/entityId :real-estate-listings/listingTitle :real-estate-listings/askingPriceUsdc :real-estate-listings/landAreaSquareMeters :real-estate-listings/buildingAreaSquareMeters :real-estate-listings/isListed :real-estate-listings/listedAt])
+    (:invariant "A PropertyListing must transition through listed → offered → settled states; once settled, the listing becomes immutable.")
+    (:meaning "governs"))
+
+  (class :real-estate-listings/PurchaseOffer
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-listings/DomainGovernedArtifact])
+    (:primary-key :real-estate-listings/entityId)
+    (:required [:real-estate-listings/entityId :real-estate-listings/offerAmountUsdc :real-estate-listings/offerStatus :real-estate-listings/submittedAt :real-estate-listings/decidedAt])
+    (:invariant "A PurchaseOffer can only be accepted once; once accepted, its status is final and cannot be reverted.")
+    (:meaning "governs"))
+
+  (class :real-estate-listings/EarnestDepositSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-listings/DomainGovernedArtifact])
+    (:primary-key :real-estate-listings/entityId)
+    (:required [:real-estate-listings/entityId :real-estate-listings/depositAmountUsdc :real-estate-listings/settlementTxHash :real-estate-listings/titheAmountUsdc :real-estate-listings/netAmountUsdc :real-estate-listings/settledAt])
+    (:invariant "Every EarnestDepositSettlement must produce exactly one TitheDistribution equal to 10% of the deposit amount (ADR-2606011400 constitutional")
+    (:meaning "governs"))
+
+  (class :real-estate-listings/LandRightsRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-listings/DomainGovernedArtifact])
+    (:primary-key :real-estate-listings/entityId)
+    (:required [:real-estate-listings/entityId :real-estate-listings/rightsHolderId :real-estate-listings/registrationDate :real-estate-listings/isTransferable :real-estate-listings/titleChainDepth])
+    (:invariant "A LandRightsRecord's titleChainDepth must be monotonically non-decreasing; no rights record may reference a future depth.")
+    (:meaning "governs"))
+
+  (class :real-estate-listings/TitheDistribution
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-listings/DomainGovernedArtifact])
+    (:primary-key :real-estate-listings/entityId)
+    (:required [:real-estate-listings/entityId :real-estate-listings/sourceSettlementId :real-estate-listings/titheAmountUsdc :real-estate-listings/distributionTxHash :real-estate-listings/distributedAt])
+    (:invariant "An EarnestDepositSettlement is final once settledAt is set; no further mutations are permitted after on-chain confirmation.")
+    (:meaning "governs"))
+
+  (relation :real-estate-listings/listingHasOffer
+    (:from :real-estate-listings/PropertyListing)
+    (:to :real-estate-listings/PurchaseOffer)
+    (:foreign-key :real-estate-listings/entityId))
+
+  (relation :real-estate-listings/offerHasSettlement
+    (:from :real-estate-listings/PurchaseOffer)
+    (:to :real-estate-listings/EarnestDepositSettlement)
+    (:foreign-key :real-estate-listings/entityId))
+
+  (relation :real-estate-listings/listingHasLandRights
+    (:from :real-estate-listings/PropertyListing)
+    (:to :real-estate-listings/LandRightsRecord)
+    (:foreign-key :real-estate-listings/entityId))
+
+  (relation :real-estate-listings/settlementHasTitheDistribution
+    (:from :real-estate-listings/EarnestDepositSettlement)
+    (:to :real-estate-listings/TitheDistribution)
+    (:foreign-key :real-estate-listings/entityId))
+
+  (action :real-estate-listings/create-property-listing
+    (:target :real-estate-listings/PropertyListing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new property listing record in the ontology with initial asking price and area measurements."))
+
+  (action :real-estate-listings/submit-purchase-offer
+    (:target :real-estate-listings/PurchaseOffer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new purchase offer against a property listing, setting status to pending."))
+
+  (action :real-estate-listings/accept-offer-and-settle
+    (:target :real-estate-listings/EarnestDepositSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2."))
+
+  (action :real-estate-listings/distribute-tithe
+    (:target :real-estate-listings/TitheDistribution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement."))
+
+  (action :real-estate-listings/register-land-rights
+    (:target :real-estate-listings/LandRightsRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a land-rights attribution record linked to a property listing."))
+
+)
