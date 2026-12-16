@@ -17,6 +17,7 @@ import type {
 
 export namespace TitheDistribution {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'distributedAt'
     | 'distributionTxHash'
@@ -24,16 +25,25 @@ export namespace TitheDistribution {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sourceSettlementId'
-    | 'titheAmountUsdc'
+    | 'isDistributed'
+    | 'ontologyVerificationState'
+    | 'publicFundAddress'
+    | 'repositoryAnchorId'
+    | 'titheUsdc'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly settlement: $SingleLinkAccessor<EarnestDepositSettlement>;
+    readonly parentSettlement: $SingleLinkAccessor<EarnestDepositSettlement>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace TitheDistribution {
     /**
      *   property status: active
      *
-     *   display name: 'SourceSettlementId'
+     *   display name: 'IsDistributed'
      */
-    readonly sourceSettlementId: $PropType['string'] | undefined;
+    readonly isDistributed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitheAmountUsdc'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly titheAmountUsdc: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicFundAddress'
+     */
+    readonly publicFundAddress: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TitheUsdc'
+     */
+    readonly titheUsdc: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface TitheDistribution extends $ObjectTypeDefinition {
     strictProps: TitheDistribution.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TitheDistribution';
-    description: 'An on-chain record tracking the constitutional 10% Public-Fund tithe split from a settlement.';
+    description: 'Record of the constitutional 10% tithe distribution routed through TitheRouter.';
     displayName: 'Tithe Distribution';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface TitheDistribution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      settlement: $ObjectMetadata.Link<EarnestDepositSettlement, false>;
+      parentSettlement: $ObjectMetadata.Link<EarnestDepositSettlement, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface TitheDistribution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceSettlementId'
+       *   display name: 'IsDistributed'
        */
-      sourceSettlementId: $PropertyDef<'string', 'nullable', 'single'>;
+      isDistributed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitheAmountUsdc'
+       *   display name: 'OntologyVerificationState'
        */
-      titheAmountUsdc: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicFundAddress'
+       */
+      publicFundAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TitheUsdc'
+       */
+      titheUsdc: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

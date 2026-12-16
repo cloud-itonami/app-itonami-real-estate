@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitPurchaseOffer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    acceptedAt: {
+      displayName: 'AcceptedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    decidedAt: {
-      displayName: 'DecidedAt';
+    earnestDepositUsdc: {
+      displayName: 'EarnestDepositUsdc';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,22 +59,34 @@ export namespace submitPurchaseOffer {
       nullable: false;
       type: 'string';
     };
+    isAccepted: {
+      displayName: 'IsAccepted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     offerAmountUsdc: {
       displayName: 'OfferAmountUsdc';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    offerStatus: {
-      displayName: 'OfferStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -80,12 +104,16 @@ export namespace submitPurchaseOffer {
   };
 
   /**
-   * Submits a new purchase offer against a property listing, setting status to pending.
+   * Submits a buyer's offer against a listed property with offer amount and earnest deposit.
    */
   export interface Params {
+    readonly acceptedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly earnestDepositUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +123,15 @@ export namespace submitPurchaseOffer {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isAccepted: ActionParam.PrimitiveType<'boolean'>;
+
     readonly offerAmountUsdc: ActionParam.PrimitiveType<'double'>;
 
-    readonly offerStatus: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace submitPurchaseOffer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a new purchase offer against a property listing, setting status to pending.
+     * Submits a buyer's offer against a listed property with offer amount and earnest deposit.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitPurchaseOffer.Params,
@@ -124,28 +156,32 @@ export namespace submitPurchaseOffer {
 }
 
 /**
- * Submits a new purchase offer against a property listing, setting status to pending.
+ * Submits a buyer's offer against a listed property with offer amount and earnest deposit.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [acceptedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
+ * @param {ActionParam.PrimitiveType<"double">} earnestDepositUsdc
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isAccepted
  * @param {ActionParam.PrimitiveType<"double">} offerAmountUsdc
- * @param {ActionParam.PrimitiveType<"string">} offerStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitPurchaseOffer extends ActionDefinition<submitPurchaseOffer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitPurchaseOffer';
-    description: 'Submits a new purchase offer against a property listing, setting status to pending.';
+    description: "Submits a buyer's offer against a listed property with offer amount and earnest deposit.";
     displayName: 'Submit Purchase Offer';
     modifiedEntities: {
       PurchaseOffer: {

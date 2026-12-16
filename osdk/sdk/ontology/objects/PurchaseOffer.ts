@@ -18,24 +18,40 @@ import type {
 
 export namespace PurchaseOffer {
   export type PropertyKeys =
+    | 'acceptedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decidedAt'
+    | 'earnestDepositUsdc'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isAccepted'
     | 'offerAmountUsdc'
-    | 'offerStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly listing: $SingleLinkAccessor<PropertyListing>;
-    readonly settlements: EarnestDepositSettlement.ObjectSet;
+    readonly earnestDepositSettlements: EarnestDepositSettlement.ObjectSet;
+    readonly parentListing: $SingleLinkAccessor<PropertyListing>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AcceptedAt'
+     */
+    readonly acceptedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +61,9 @@ export namespace PurchaseOffer {
     /**
      *   property status: active
      *
-     *   display name: 'DecidedAt'
+     *   display name: 'EarnestDepositUsdc'
      */
-    readonly decidedAt: $PropType['timestamp'] | undefined;
+    readonly earnestDepositUsdc: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +91,27 @@ export namespace PurchaseOffer {
     /**
      *   property status: active
      *
+     *   display name: 'IsAccepted'
+     */
+    readonly isAccepted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OfferAmountUsdc'
      */
     readonly offerAmountUsdc: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfferStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly offerStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface PurchaseOffer extends $ObjectTypeDefinition {
     strictProps: PurchaseOffer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PurchaseOffer';
-    description: "An AT PDS record representing a buyer's offer to purchase a listed property.";
+    description: "A buyer's offer to purchase a listed property, tracked through acceptance and settlement.";
     displayName: 'Purchase Offer';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,31 @@ export interface PurchaseOffer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      listing: $ObjectMetadata.Link<PropertyListing, false>;
-      settlements: $ObjectMetadata.Link<EarnestDepositSettlement, true>;
+      earnestDepositSettlements: $ObjectMetadata.Link<EarnestDepositSettlement, true>;
+      parentListing: $ObjectMetadata.Link<PropertyListing, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AcceptedAt'
+       */
+      acceptedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +203,9 @@ export interface PurchaseOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecidedAt'
+       *   display name: 'EarnestDepositUsdc'
        */
-      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      earnestDepositUsdc: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +233,27 @@ export interface PurchaseOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsAccepted'
+       */
+      isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OfferAmountUsdc'
        */
       offerAmountUsdc: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfferStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      offerStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
