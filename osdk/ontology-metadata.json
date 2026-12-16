@@ -2,8 +2,8 @@
   "actionTypes": {
     "accept-offer-and-settle": {
       "apiName": "accept-offer-and-settle",
-      "description": "Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2.",
-      "displayName": "Accept Offer and Initiate Settlement",
+      "description": "Accepts a purchase offer and triggers on-chain earnest-deposit settlement via ERC-4337.",
+      "displayName": "Accept Offer and Settle",
       "operations": [
         {
           "objectTypeApiName": "EarnestDepositSettlement",
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "depositAmountUsdc": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DepositAmountUsdc",
           "required": true,
           "typeClasses": []
         },
@@ -109,13 +109,40 @@
             }
           }
         },
-        "netAmountUsdc": {
+        "isSettled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSettled",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "settledAmountUsdc": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NetAmountUsdc",
-          "required": false,
+          "displayName": "SettledAmountUsdc",
+          "required": true,
           "typeClasses": []
         },
         "settledAt": {
@@ -169,7 +196,7 @@
     },
     "create-property-listing": {
       "apiName": "create-property-listing",
-      "description": "Creates a new property listing record in the ontology with initial asking price and area measurements.",
+      "description": "Registers a new property listing with address, pricing, and area metadata.",
       "displayName": "Create Property Listing",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "address": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Address",
+          "required": true,
+          "typeClasses": []
+        },
         "askingPriceUsdc": {
           "dataType": {
             "type": "double"
@@ -193,6 +229,15 @@
           },
           "description": "",
           "displayName": "BuildingAreaSquareMeters",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -300,15 +345,6 @@
           },
           "description": "",
           "displayName": "LandAreaSquareMeters",
-          "required": true,
-          "typeClasses": []
-        },
-        "listedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ListedAt",
           "required": false,
           "typeClasses": []
         },
@@ -319,6 +355,24 @@
           "description": "",
           "displayName": "ListingTitle",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,8 +399,8 @@
     },
     "distribute-tithe": {
       "apiName": "distribute-tithe",
-      "description": "Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement.",
-      "displayName": "Distribute Constitutional Tithe",
+      "description": "Routes the constitutional 10% tithe from a settlement to the Public-Fund treasury.",
+      "displayName": "Distribute Tithe",
       "operations": [
         {
           "objectTypeApiName": "TitheDistribution",
@@ -354,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -461,21 +524,48 @@
             }
           }
         },
-        "sourceSettlementId": {
+        "isDistributed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDistributed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceSettlementId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicFundAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicFundAddress",
           "required": true,
           "typeClasses": []
         },
-        "titheAmountUsdc": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "titheUsdc": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TitheAmountUsdc",
+          "displayName": "TitheUsdc",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +593,7 @@
     },
     "register-land-rights": {
       "apiName": "register-land-rights",
-      "description": "Registers or updates a land-rights attribution record linked to a property listing.",
+      "description": "Initiates on-chain land-rights registration for a property parcel.",
       "displayName": "Register Land Rights",
       "operations": [
         {
@@ -512,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,39 +700,66 @@
             }
           }
         },
-        "isTransferable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsTransferable",
-          "required": true,
-          "typeClasses": []
-        },
-        "registrationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegistrationDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "rightsHolderId": {
+        "holderAddress": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RightsHolderId",
+          "displayName": "HolderAddress",
           "required": true,
           "typeClasses": []
         },
-        "titleChainDepth": {
+        "isRegistered": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "TitleChainDepth",
+          "displayName": "IsRegistered",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "parcelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ParcelId",
+          "required": true,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTxHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistrationTxHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +787,7 @@
     },
     "submit-purchase-offer": {
       "apiName": "submit-purchase-offer",
-      "description": "Submits a new purchase offer against a property listing, setting status to pending.",
+      "description": "Submits a buyer's offer against a listed property with offer amount and earnest deposit.",
       "displayName": "Submit Purchase Offer",
       "operations": [
         {
@@ -670,6 +796,24 @@
         }
       ],
       "parameters": {
+        "acceptedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AcceptedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -679,13 +823,13 @@
           "required": true,
           "typeClasses": []
         },
-        "decidedAt": {
+        "earnestDepositUsdc": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "DecidedAt",
-          "required": false,
+          "displayName": "EarnestDepositUsdc",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -768,6 +912,15 @@
             }
           }
         },
+        "isAccepted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAccepted",
+          "required": true,
+          "typeClasses": []
+        },
         "offerAmountUsdc": {
           "dataType": {
             "type": "double"
@@ -777,13 +930,22 @@
           "required": true,
           "typeClasses": []
         },
-        "offerStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OfferStatus",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -792,7 +954,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-real-estate under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EarnestDepositSettlement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,11 +1093,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "offer",
+          "apiName": "parentOffer",
           "cardinality": "ONE",
-          "displayName": "offer",
+          "displayName": "parentOffer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PurchaseOffer.offer-has-settlement.EarnestDepositSettlement",
+          "linkTypeRid": "ri.PurchaseOffer.settles-earnest-deposit.EarnestDepositSettlement",
           "objectTypeApiName": "PurchaseOffer",
           "status": "ACTIVE"
         },
@@ -951,7 +1105,7 @@
           "apiName": "titheDistributions",
           "cardinality": "MANY",
           "displayName": "titheDistributions",
-          "linkTypeRid": "ri.EarnestDepositSettlement.settlement-has-tithe-distribution.TitheDistribution",
+          "linkTypeRid": "ri.EarnestDepositSettlement.routes-tithe.TitheDistribution",
           "objectTypeApiName": "TitheDistribution",
           "status": "ACTIVE"
         }
@@ -960,7 +1114,7 @@
         "aliases": [],
         "apiName": "EarnestDepositSettlement",
         "datasources": [],
-        "description": "An on-chain settlement record for the earnest deposit of an accepted offer, routed via TitheRouter on Base L2.",
+        "description": "On-chain settlement record for an accepted offer's earnest deposit via ERC-4337 on Base L2.",
         "displayName": "Earnest Deposit Settlement",
         "icon": {
           "color": "#2D72D2",
@@ -970,24 +1124,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.EarnestDepositSettlement.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EarnestDepositSettlement.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "depositAmountUsdc": {
+          "createdAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "DepositAmountUsdc",
-            "rid": "ri.EarnestDepositSettlement.depositAmountUsdc",
+            "displayName": "CreatedAt",
+            "rid": "ri.EarnestDepositSettlement.createdAt",
             "status": {
               "type": "active"
             },
@@ -1042,12 +1196,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "netAmountUsdc": {
+          "isSettled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSettled",
+            "rid": "ri.EarnestDepositSettlement.isSettled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EarnestDepositSettlement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EarnestDepositSettlement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settledAmountUsdc": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NetAmountUsdc",
-            "rid": "ri.EarnestDepositSettlement.netAmountUsdc",
+            "displayName": "SettledAmountUsdc",
+            "rid": "ri.EarnestDepositSettlement.settledAmountUsdc",
             "status": {
               "type": "active"
             },
@@ -1124,7 +1314,7 @@
     "LandRightsRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,11 +1323,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "listing",
+          "apiName": "parentListing",
           "cardinality": "ONE",
-          "displayName": "listing",
+          "displayName": "parentListing",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PropertyListing.listing-has-land-rights.LandRightsRecord",
+          "linkTypeRid": "ri.PropertyListing.covers-land-rights.LandRightsRecord",
           "objectTypeApiName": "PropertyListing",
           "status": "ACTIVE"
         }
@@ -1146,7 +1336,7 @@
         "aliases": [],
         "apiName": "LandRightsRecord",
         "datasources": [],
-        "description": "An AT PDS record documenting land-rights attribution and title history for a property.",
+        "description": "On-chain land-rights registration record tied to a specific property parcel.",
         "displayName": "Land Rights Record",
         "icon": {
           "color": "#2D72D2",
@@ -1156,6 +1346,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LandRightsRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1216,48 +1418,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTransferable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsTransferable",
-            "rid": "ri.LandRightsRecord.isTransferable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "registrationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegistrationDate",
-            "rid": "ri.LandRightsRecord.registrationDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rightsHolderId": {
+          "holderAddress": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RightsHolderId",
-            "rid": "ri.LandRightsRecord.rightsHolderId",
+            "displayName": "HolderAddress",
+            "rid": "ri.LandRightsRecord.holderAddress",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "titleChainDepth": {
+          "isRegistered": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "TitleChainDepth",
-            "rid": "ri.LandRightsRecord.titleChainDepth",
+            "displayName": "IsRegistered",
+            "rid": "ri.LandRightsRecord.isRegistered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LandRightsRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parcelId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParcelId",
+            "rid": "ri.LandRightsRecord.parcelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.LandRightsRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTxHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistrationTxHash",
+            "rid": "ri.LandRightsRecord.registrationTxHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LandRightsRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1298,7 +1536,7 @@
     "PropertyListing": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1307,10 +1545,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "offers",
+          "apiName": "purchaseOffers",
           "cardinality": "MANY",
-          "displayName": "offers",
-          "linkTypeRid": "ri.PropertyListing.listing-has-offer.PurchaseOffer",
+          "displayName": "purchaseOffers",
+          "linkTypeRid": "ri.PropertyListing.has-purchase-offer.PurchaseOffer",
           "objectTypeApiName": "PurchaseOffer",
           "status": "ACTIVE"
         },
@@ -1318,8 +1556,26 @@
           "apiName": "landRightsRecords",
           "cardinality": "MANY",
           "displayName": "landRightsRecords",
-          "linkTypeRid": "ri.PropertyListing.listing-has-land-rights.LandRightsRecord",
+          "linkTypeRid": "ri.PropertyListing.covers-land-rights.LandRightsRecord",
           "objectTypeApiName": "LandRightsRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.real-estate-listings-to-repository-anchor.PropertyListing",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.real-estate-listings-to-canonical-parent.PropertyListing",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1327,7 +1583,7 @@
         "aliases": [],
         "apiName": "PropertyListing",
         "datasources": [],
-        "description": "An AT PDS record representing a listed real-estate property available for purchase or lease.",
+        "description": "A real-estate property listing record containing location, pricing, and status metadata.",
         "displayName": "Property Listing",
         "icon": {
           "color": "#2D72D2",
@@ -1337,6 +1593,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "address": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Address",
+            "rid": "ri.PropertyListing.address",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "askingPriceUsdc": {
             "dataType": {
               "type": "double"
@@ -1355,6 +1623,18 @@
             },
             "displayName": "BuildingAreaSquareMeters",
             "rid": "ri.PropertyListing.buildingAreaSquareMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PropertyListing.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1445,24 +1725,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "listedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ListedAt",
-            "rid": "ri.PropertyListing.listedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "listingTitle": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ListingTitle",
             "rid": "ri.PropertyListing.listingTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PropertyListing.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PropertyListing.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1503,7 +1795,7 @@
     "PurchaseOffer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1512,19 +1804,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "listing",
+          "apiName": "parentListing",
           "cardinality": "ONE",
-          "displayName": "listing",
+          "displayName": "parentListing",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PropertyListing.listing-has-offer.PurchaseOffer",
+          "linkTypeRid": "ri.PropertyListing.has-purchase-offer.PurchaseOffer",
           "objectTypeApiName": "PropertyListing",
           "status": "ACTIVE"
         },
         {
-          "apiName": "settlements",
+          "apiName": "earnestDepositSettlements",
           "cardinality": "MANY",
-          "displayName": "settlements",
-          "linkTypeRid": "ri.PurchaseOffer.offer-has-settlement.EarnestDepositSettlement",
+          "displayName": "earnestDepositSettlements",
+          "linkTypeRid": "ri.PurchaseOffer.settles-earnest-deposit.EarnestDepositSettlement",
           "objectTypeApiName": "EarnestDepositSettlement",
           "status": "ACTIVE"
         }
@@ -1533,7 +1825,7 @@
         "aliases": [],
         "apiName": "PurchaseOffer",
         "datasources": [],
-        "description": "An AT PDS record representing a buyer's offer to purchase a listed property.",
+        "description": "A buyer's offer to purchase a listed property, tracked through acceptance and settlement.",
         "displayName": "Purchase Offer",
         "icon": {
           "color": "#2D72D2",
@@ -1543,6 +1835,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "acceptedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AcceptedAt",
+            "rid": "ri.PurchaseOffer.acceptedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PurchaseOffer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1555,12 +1871,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decidedAt": {
+          "earnestDepositUsdc": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "DecidedAt",
-            "rid": "ri.PurchaseOffer.decidedAt",
+            "displayName": "EarnestDepositUsdc",
+            "rid": "ri.PurchaseOffer.earnestDepositUsdc",
             "status": {
               "type": "active"
             },
@@ -1615,6 +1931,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isAccepted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAccepted",
+            "rid": "ri.PurchaseOffer.isAccepted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "offerAmountUsdc": {
             "dataType": {
               "type": "double"
@@ -1627,12 +1955,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "offerStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OfferStatus",
-            "rid": "ri.PurchaseOffer.offerStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PurchaseOffer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PurchaseOffer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1685,7 +2025,7 @@
     "TitheDistribution": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1694,11 +2034,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "settlement",
+          "apiName": "parentSettlement",
           "cardinality": "ONE",
-          "displayName": "settlement",
+          "displayName": "parentSettlement",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EarnestDepositSettlement.settlement-has-tithe-distribution.TitheDistribution",
+          "linkTypeRid": "ri.EarnestDepositSettlement.routes-tithe.TitheDistribution",
           "objectTypeApiName": "EarnestDepositSettlement",
           "status": "ACTIVE"
         }
@@ -1707,7 +2047,7 @@
         "aliases": [],
         "apiName": "TitheDistribution",
         "datasources": [],
-        "description": "An on-chain record tracking the constitutional 10% Public-Fund tithe split from a settlement.",
+        "description": "Record of the constitutional 10% tithe distribution routed through TitheRouter.",
         "displayName": "Tithe Distribution",
         "icon": {
           "color": "#2D72D2",
@@ -1717,6 +2057,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TitheDistribution.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1801,24 +2153,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceSettlementId": {
+          "isDistributed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SourceSettlementId",
-            "rid": "ri.TitheDistribution.sourceSettlementId",
+            "displayName": "IsDistributed",
+            "rid": "ri.TitheDistribution.isDistributed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "titheAmountUsdc": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TitheDistribution.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicFundAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicFundAddress",
+            "rid": "ri.TitheDistribution.publicFundAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TitheDistribution.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titheUsdc": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TitheAmountUsdc",
-            "rid": "ri.TitheDistribution.titheAmountUsdc",
+            "displayName": "TitheUsdc",
+            "rid": "ri.TitheDistribution.titheUsdc",
             "status": {
               "type": "active"
             },
@@ -1855,54 +2243,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "realEstateListingsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "realEstateListingsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.real-estate-listings-to-repository-anchor.PropertyListing",
+          "objectTypeApiName": "PropertyListing",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "realEstateListingsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "realEstateListingsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.real-estate-listings-to-canonical-parent.PropertyListing",
+          "objectTypeApiName": "PropertyListing",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRealEstate",
-    "description": "Ontology for real-estate property listings, purchase offers, on-chain earnest-deposit settlement, and tithe distribution within the Itonami global land-rights data management system.",
-    "displayName": "Real Estate Property & Land-Rights Ontology",
+    "description": "Ontology for property listings, purchase offers, land-rights records, earnest-deposit settlements, and tithe distributions in an on-chain real-estate transaction pipeline.",
+    "displayName": "Real Estate Property & Land Rights",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-real-estate-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

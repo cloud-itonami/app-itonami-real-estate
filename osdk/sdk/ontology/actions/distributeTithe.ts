@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace distributeTithe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,14 +59,32 @@ export namespace distributeTithe {
       nullable: false;
       type: 'string';
     };
-    sourceSettlementId: {
-      displayName: 'SourceSettlementId';
+    isDistributed: {
+      displayName: 'IsDistributed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicFundAddress: {
+      displayName: 'PublicFundAddress';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    titheAmountUsdc: {
-      displayName: 'TitheAmountUsdc';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    titheUsdc: {
+      displayName: 'TitheUsdc';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -80,9 +104,11 @@ export namespace distributeTithe {
   };
 
   /**
-   * Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement.
+   * Routes the constitutional 10% tithe from a settlement to the Public-Fund treasury.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly distributedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -97,9 +123,15 @@ export namespace distributeTithe {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceSettlementId: ActionParam.PrimitiveType<'string'>;
+    readonly isDistributed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly titheAmountUsdc: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicFundAddress: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly titheUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace distributeTithe {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement.
+     * Routes the constitutional 10% tithe from a settlement to the Public-Fund treasury.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: distributeTithe.Params,
@@ -124,12 +156,13 @@ export namespace distributeTithe {
 }
 
 /**
- * Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement.
+ * Routes the constitutional 10% tithe from a settlement to the Public-Fund treasury.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [distributedAt]
  * @param {ActionParam.PrimitiveType<"string">} distributionTxHash
@@ -137,16 +170,19 @@ export namespace distributeTithe {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} sourceSettlementId
- * @param {ActionParam.PrimitiveType<"double">} titheAmountUsdc
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDistributed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicFundAddress
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} titheUsdc
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface distributeTithe extends ActionDefinition<distributeTithe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'distributeTithe';
-    description: 'Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement.';
-    displayName: 'Distribute Constitutional Tithe';
+    description: 'Routes the constitutional 10% tithe from a settlement to the Public-Fund treasury.';
+    displayName: 'Distribute Tithe';
     modifiedEntities: {
       TitheDistribution: {
         created: true;

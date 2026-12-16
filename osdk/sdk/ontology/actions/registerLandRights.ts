@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerLandRights {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +47,47 @@ export namespace registerLandRights {
       nullable: false;
       type: 'string';
     };
-    isTransferable: {
-      displayName: 'IsTransferable';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    registrationDate: {
-      displayName: 'RegistrationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    rightsHolderId: {
-      displayName: 'RightsHolderId';
+    holderAddress: {
+      displayName: 'HolderAddress';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    titleChainDepth: {
-      displayName: 'TitleChainDepth';
+    isRegistered: {
+      displayName: 'IsRegistered';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parcelId: {
+      displayName: 'ParcelId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    registrationTxHash: {
+      displayName: 'RegistrationTxHash';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace registerLandRights {
   };
 
   /**
-   * Registers or updates a land-rights attribution record linked to a property listing.
+   * Initiates on-chain land-rights registration for a property parcel.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace registerLandRights {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTransferable: ActionParam.PrimitiveType<'boolean'>;
+    readonly holderAddress: ActionParam.PrimitiveType<'string'>;
 
-    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isRegistered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly rightsHolderId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly titleChainDepth?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly parcelId: ActionParam.PrimitiveType<'string'>;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly registrationTxHash: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerLandRights {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers or updates a land-rights attribution record linked to a property listing.
+     * Initiates on-chain land-rights registration for a property parcel.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerLandRights.Params,
@@ -124,28 +156,32 @@ export namespace registerLandRights {
 }
 
 /**
- * Registers or updates a land-rights attribution record linked to a property listing.
+ * Initiates on-chain land-rights registration for a property parcel.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isTransferable
- * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
- * @param {ActionParam.PrimitiveType<"string">} rightsHolderId
- * @param {ActionParam.PrimitiveType<"integer">} [titleChainDepth]
+ * @param {ActionParam.PrimitiveType<"string">} holderAddress
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRegistered]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} parcelId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} registrationTxHash
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerLandRights extends ActionDefinition<registerLandRights.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerLandRights';
-    description: 'Registers or updates a land-rights attribution record linked to a property listing.';
+    description: 'Initiates on-chain land-rights registration for a property parcel.';
     displayName: 'Register Land Rights';
     modifiedEntities: {
       LandRightsRecord: {

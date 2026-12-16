@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acceptOfferAndSettle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    depositAmountUsdc: {
-      displayName: 'DepositAmountUsdc';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,10 +47,28 @@ export namespace acceptOfferAndSettle {
       nullable: false;
       type: 'string';
     };
-    netAmountUsdc: {
-      displayName: 'NetAmountUsdc';
+    isSettled: {
+      displayName: 'IsSettled';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settledAmountUsdc: {
+      displayName: 'SettledAmountUsdc';
+      multiplicity: false;
+      nullable: false;
       type: 'double';
     };
     settledAt: {
@@ -86,12 +104,12 @@ export namespace acceptOfferAndSettle {
   };
 
   /**
-   * Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2.
+   * Accepts a purchase offer and triggers on-chain earnest-deposit settlement via ERC-4337.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly depositAmountUsdc: ActionParam.PrimitiveType<'double'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,7 +119,13 @@ export namespace acceptOfferAndSettle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly netAmountUsdc?: ActionParam.PrimitiveType<'double'> | null;
+    readonly isSettled?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settledAmountUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace acceptOfferAndSettle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2.
+     * Accepts a purchase offer and triggers on-chain earnest-deposit settlement via ERC-4337.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acceptOfferAndSettle.Params,
@@ -132,19 +156,22 @@ export namespace acceptOfferAndSettle {
 }
 
 /**
- * Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2.
+ * Accepts a purchase offer and triggers on-chain earnest-deposit settlement via ERC-4337.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} depositAmountUsdc
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [netAmountUsdc]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSettled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} settledAmountUsdc
  * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
  * @param {ActionParam.PrimitiveType<"string">} settlementTxHash
  * @param {ActionParam.PrimitiveType<"double">} titheAmountUsdc
@@ -154,8 +181,8 @@ export namespace acceptOfferAndSettle {
 export interface acceptOfferAndSettle extends ActionDefinition<acceptOfferAndSettle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acceptOfferAndSettle';
-    description: 'Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2.';
-    displayName: 'Accept Offer and Initiate Settlement';
+    description: 'Accepts a purchase offer and triggers on-chain earnest-deposit settlement via ERC-4337.';
+    displayName: 'Accept Offer and Settle';
     modifiedEntities: {
       EarnestDepositSettlement: {
         created: true;

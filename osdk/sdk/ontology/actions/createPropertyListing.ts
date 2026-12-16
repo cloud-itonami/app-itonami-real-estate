@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createPropertyListing {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    address: {
+      displayName: 'Address';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     askingPriceUsdc: {
       displayName: 'AskingPriceUsdc';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace createPropertyListing {
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -62,19 +74,25 @@ export namespace createPropertyListing {
     landAreaSquareMeters: {
       displayName: 'LandAreaSquareMeters';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    listedAt: {
-      displayName: 'ListedAt';
-      multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
     listingTitle: {
       displayName: 'ListingTitle';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +110,16 @@ export namespace createPropertyListing {
   };
 
   /**
-   * Creates a new property listing record in the ontology with initial asking price and area measurements.
+   * Registers a new property listing with address, pricing, and area metadata.
    */
   export interface Params {
+    readonly address: ActionParam.PrimitiveType<'string'>;
+
     readonly askingPriceUsdc: ActionParam.PrimitiveType<'double'>;
 
     readonly buildingAreaSquareMeters?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,11 +133,13 @@ export namespace createPropertyListing {
 
     readonly isListed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly landAreaSquareMeters: ActionParam.PrimitiveType<'double'>;
-
-    readonly listedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly landAreaSquareMeters?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly listingTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace createPropertyListing {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new property listing record in the ontology with initial asking price and area measurements.
+     * Registers a new property listing with address, pricing, and area metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createPropertyListing.Params,
@@ -140,30 +164,33 @@ export namespace createPropertyListing {
 }
 
 /**
- * Creates a new property listing record in the ontology with initial asking price and area measurements.
+ * Registers a new property listing with address, pricing, and area metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} address
  * @param {ActionParam.PrimitiveType<"double">} askingPriceUsdc
  * @param {ActionParam.PrimitiveType<"double">} [buildingAreaSquareMeters]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isListed]
- * @param {ActionParam.PrimitiveType<"double">} landAreaSquareMeters
- * @param {ActionParam.PrimitiveType<"timestamp">} [listedAt]
+ * @param {ActionParam.PrimitiveType<"double">} [landAreaSquareMeters]
  * @param {ActionParam.PrimitiveType<"string">} listingTitle
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface createPropertyListing extends ActionDefinition<createPropertyListing.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createPropertyListing';
-    description: 'Creates a new property listing record in the ontology with initial asking price and area measurements.';
+    description: 'Registers a new property listing with address, pricing, and area metadata.';
     displayName: 'Create Property Listing';
     modifiedEntities: {
       PropertyListing: {

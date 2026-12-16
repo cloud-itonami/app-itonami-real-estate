@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PurchaseOffer } from './PurchaseOffer.js';
 import type { LandRightsRecord } from './LandRightsRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,8 +20,10 @@ import type {
 
 export namespace PropertyListing {
   export type PropertyKeys =
+    | 'address'
     | 'askingPriceUsdc'
     | 'buildingAreaSquareMeters'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,17 +31,26 @@ export namespace PropertyListing {
     | 'governanceStatus'
     | 'isListed'
     | 'landAreaSquareMeters'
-    | 'listedAt'
     | 'listingTitle'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly landRightsRecords: LandRightsRecord.ObjectSet;
-    readonly offers: PurchaseOffer.ObjectSet;
+    readonly purchaseOffers: PurchaseOffer.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Address'
+     */
+    readonly address: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +63,12 @@ export namespace PropertyListing {
      *   display name: 'BuildingAreaSquareMeters'
      */
     readonly buildingAreaSquareMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +114,21 @@ export namespace PropertyListing {
     /**
      *   property status: active
      *
-     *   display name: 'ListedAt'
-     */
-    readonly listedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ListingTitle'
      */
     readonly listingTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface PropertyListing extends $ObjectTypeDefinition {
     strictProps: PropertyListing.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PropertyListing';
-    description: 'An AT PDS record representing a listed real-estate property available for purchase or lease.';
+    description: 'A real-estate property listing record containing location, pricing, and status metadata.';
     displayName: 'Property Listing';
     icon: {
       type: 'blueprint';
@@ -155,19 +180,27 @@ export interface PropertyListing extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       landRightsRecords: $ObjectMetadata.Link<LandRightsRecord, true>;
-      offers: $ObjectMetadata.Link<PurchaseOffer, true>;
+      purchaseOffers: $ObjectMetadata.Link<PurchaseOffer, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Address'
+       */
+      address: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +213,12 @@ export interface PropertyListing extends $ObjectTypeDefinition {
        *   display name: 'BuildingAreaSquareMeters'
        */
       buildingAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +264,21 @@ export interface PropertyListing extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ListedAt'
-       */
-      listedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ListingTitle'
        */
       listingTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

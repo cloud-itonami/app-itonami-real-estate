@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-real-estate-v1",
   "ontologyApiName": "cloudItonamiAppItonamiRealEstate",
-  "ontologySha256": "8a109116f06327ec5763d8e28ed37f6ca4491a97222408f70d3fc11dce799e58",
-  "ontologyMetadataSha256": "4afa622c081767b9dd813cf85d724dd2f3d9c74c91e619df502652ae85ee0829",
-  "sdkTreeSha256": "39ebaaf0d89a240feb39c2481f30c2ed5b7b5d93ebd4e654594321b803057c81",
-  "fileCount": 18,
+  "ontologySha256": "f127c4ed9b4077d5fa13582b389fbec8d0fb5c0f3834dcbdd5981ce1af52978f",
+  "ontologyMetadataSha256": "17743ce797456c71ff9d3eea8c16a92eab07f798a73add42b7a27d1006d91b7f",
+  "sdkTreeSha256": "6b5a4d400c40e8e466bea4adc8a8e8869e80cda55fd9a8a32fbf1908632b5333",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "0fad6c2f3c4c8c8c5bde966f877aa6a6052252eced93f4a036cda6dd417f6531"
+      "sha256": "6d8d0cf552ef0b8862802617bfd15daf221ec42d9aab1cfcb597e411ce59ebee"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/acceptOfferAndSettle.ts",
-      "sha256": "99b0aef9cd40940aed0b27259e439f1babf9dbb1b7be37e869235e95bba95444"
+      "sha256": "eb9a9ce077d4f6667066d01fda7db8f79002cb5d71f2928f5cb453626c190c5d"
     },
     {
       "path": "sdk/ontology/actions/createPropertyListing.ts",
-      "sha256": "fa92d5d4813053b2c7ea04f25d541840f64ae0f7f75c498a0fa77de87ffb3603"
+      "sha256": "0a3dfa14ed041fabcfbbc2bd987d12d58f4d3f2455dc8bfbd8bd94face9de52c"
     },
     {
       "path": "sdk/ontology/actions/distributeTithe.ts",
-      "sha256": "e59a19130fe564384b585a0e317e3d6682884aeb13591d90fce3d4effb6b5ad6"
+      "sha256": "83287cabce4ee1b0255667b445b113c1e0e7d1c8f6994dab1a6e79b36b5a5300"
     },
     {
       "path": "sdk/ontology/actions/registerLandRights.ts",
-      "sha256": "f52959da90c7fe8a1e56f7677aca1d20d42bd5c2f59b590b50d4cf0740fddfa7"
+      "sha256": "07b606d08da192974777dd9d6bcaf0d04a6fead8d5ba69231018ee29dc839f37"
     },
     {
       "path": "sdk/ontology/actions/submitPurchaseOffer.ts",
-      "sha256": "4989d677fe24948c95c41df9a6132549d618659b2a4ed7ca060ad700e47624a0"
+      "sha256": "f00e6c29eb017b4bc671ecee313545183c370b1114cc5c282a2d06f448662e9b"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "e8ec52cfe336f763b37e819337532d7862a72a737a737cadb870afb917a21ea0"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "0c8e3bfb4c6fb33f1485e0e9eb266ad1cd183fb93dc0c786aea87eddbc53d25f"
+      "sha256": "d7a799d204b144e0e38326f4ae2c4247d2ce9db8a1f8442e7d7dd3224c9dbdcc"
     },
     {
       "path": "sdk/ontology/objects/EarnestDepositSettlement.ts",
-      "sha256": "b8c27dd4fb1ae202f56e0191ee104329891a857660da5666f1443890704c0262"
+      "sha256": "0c4a87a7b61fbf0920ea8737c4c4439659f07010057563abb79755e4df6ab7d0"
     },
     {
       "path": "sdk/ontology/objects/LandRightsRecord.ts",
-      "sha256": "180709e4bcffbd0a1dfc561eef977385514ee62319766535a916cbe70b0c8603"
+      "sha256": "bb51d6a02442584cdf2aadf7eaf6a4d6809734137db3022fa37aae121c66b34e"
     },
     {
       "path": "sdk/ontology/objects/PropertyListing.ts",
-      "sha256": "6308847deed2e7433aaae349f77fc499de64f520eda4c356e5b4b0ca12ba4333"
+      "sha256": "7270389186406c92126f2fc409c263807155abcfc40132a15e18fa745b259ee4"
     },
     {
       "path": "sdk/ontology/objects/PurchaseOffer.ts",
-      "sha256": "e777ae9edbc97bb885bd6756a5893fdda0d1e0311c4108b813d52e89b96402d0"
+      "sha256": "444c07b7dbbcd427415d10783de211d72e282225ef52e9c35819eb26d6725a04"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "6e836496b863df40f1d3a8037e21e758bb750c7a7b8c1be08665d4e64fe8c32a"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "935eb21bafeb42d10aa95e3140e25b875ae4aa8a2589c3da594fc157be0fb0b6"
     },
     {
       "path": "sdk/ontology/objects/TitheDistribution.ts",
-      "sha256": "7f68612923564d850b9042581773031e92a260330827733d1cf98608c2b6542b"
+      "sha256": "fa956491f088aa35641589e19022d1864e2f9131c350c185ea4473fea673358b"
     },
     {
       "path": "sdk/ontology/queries.ts",

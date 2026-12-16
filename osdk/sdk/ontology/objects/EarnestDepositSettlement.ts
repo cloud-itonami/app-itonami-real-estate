@@ -18,13 +18,16 @@ import type {
 
 export namespace EarnestDepositSettlement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'depositAmountUsdc'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'netAmountUsdc'
+    | 'isSettled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'settledAmountUsdc'
     | 'settledAt'
     | 'settlementTxHash'
     | 'titheAmountUsdc'
@@ -32,7 +35,7 @@ export namespace EarnestDepositSettlement {
     | 'validationDigest';
 
   export interface Links {
-    readonly offer: $SingleLinkAccessor<PurchaseOffer>;
+    readonly parentOffer: $SingleLinkAccessor<PurchaseOffer>;
     readonly titheDistributions: TitheDistribution.ObjectSet;
   }
 
@@ -40,15 +43,15 @@ export namespace EarnestDepositSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DepositAmountUsdc'
+     *   display name: 'CreatedAt'
      */
-    readonly depositAmountUsdc: $PropType['double'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +79,27 @@ export namespace EarnestDepositSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'NetAmountUsdc'
+     *   display name: 'IsSettled'
      */
-    readonly netAmountUsdc: $PropType['double'] | undefined;
+    readonly isSettled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettledAmountUsdc'
+     */
+    readonly settledAmountUsdc: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface EarnestDepositSettlement extends $ObjectTypeDefinition {
     strictProps: EarnestDepositSettlement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EarnestDepositSettlement';
-    description: 'An on-chain settlement record for the earnest deposit of an accepted offer, routed via TitheRouter on Base L2.';
+    description: "On-chain settlement record for an accepted offer's earnest deposit via ERC-4337 on Base L2.";
     displayName: 'Earnest Deposit Settlement';
     icon: {
       type: 'blueprint';
@@ -148,13 +169,13 @@ export interface EarnestDepositSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      offer: $ObjectMetadata.Link<PurchaseOffer, false>;
+      parentOffer: $ObjectMetadata.Link<PurchaseOffer, false>;
       titheDistributions: $ObjectMetadata.Link<TitheDistribution, true>;
     };
     pluralDisplayName: '';
@@ -164,15 +185,15 @@ export interface EarnestDepositSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DepositAmountUsdc'
+       *   display name: 'CreatedAt'
        */
-      depositAmountUsdc: $PropertyDef<'double', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +221,27 @@ export interface EarnestDepositSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NetAmountUsdc'
+       *   display name: 'IsSettled'
        */
-      netAmountUsdc: $PropertyDef<'double', 'nullable', 'single'>;
+      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettledAmountUsdc'
+       */
+      settledAmountUsdc: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

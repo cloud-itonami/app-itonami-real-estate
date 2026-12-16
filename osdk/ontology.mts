@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-real-estate under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objPropertyListing = defineObject({
   apiName: "PropertyListing",
   displayName: "Property Listing",
   pluralDisplayName: "Property Listings",
-  description: "An AT PDS record representing a listed real-estate property available for purchase or lease.",
+  description: "A real-estate property listing record containing location, pricing, and status metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     listingTitle: str(),
+    address: str(),
     askingPriceUsdc: dbl(),
     landAreaSquareMeters: dbl(),
     buildingAreaSquareMeters: dbl(),
     isListed: bool(),
-    listedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,44 +156,24 @@ export const objPurchaseOffer = defineObject({
   apiName: "PurchaseOffer",
   displayName: "Purchase Offer",
   pluralDisplayName: "Purchase Offers",
-  description: "An AT PDS record representing a buyer's offer to purchase a listed property.",
+  description: "A buyer's offer to purchase a listed property, tracked through acceptance and settlement.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     offerAmountUsdc: dbl(),
-    offerStatus: str(),
+    earnestDepositUsdc: dbl(),
+    isAccepted: bool(),
     submittedAt: ts(),
-    decidedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEarnestDepositSettlement = defineObject({
-  apiName: "EarnestDepositSettlement",
-  displayName: "Earnest Deposit Settlement",
-  pluralDisplayName: "Earnest Deposit Settlements",
-  description: "An on-chain settlement record for the earnest deposit of an accepted offer, routed via TitheRouter on Base L2.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    depositAmountUsdc: dbl(),
-    settlementTxHash: str(),
-    titheAmountUsdc: dbl(),
-    netAmountUsdc: dbl(),
-    settledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    acceptedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +183,51 @@ export const objLandRightsRecord = defineObject({
   apiName: "LandRightsRecord",
   displayName: "Land Rights Record",
   pluralDisplayName: "Land Rights Records",
-  description: "An AT PDS record documenting land-rights attribution and title history for a property.",
+  description: "On-chain land-rights registration record tied to a specific property parcel.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    rightsHolderId: str(),
-    registrationDate: ts(),
-    isTransferable: bool(),
-    titleChainDepth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    parcelId: str(),
+    holderAddress: str(),
+    registrationTxHash: str(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objEarnestDepositSettlement = defineObject({
+  apiName: "EarnestDepositSettlement",
+  displayName: "Earnest Deposit Settlement",
+  pluralDisplayName: "Earnest Deposit Settlements",
+  description: "On-chain settlement record for an accepted offer's earnest deposit via ERC-4337 on Base L2.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    settlementTxHash: str(),
+    settledAmountUsdc: dbl(),
+    titheAmountUsdc: dbl(),
+    isSettled: bool(),
+    settledAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,73 +237,54 @@ export const objTitheDistribution = defineObject({
   apiName: "TitheDistribution",
   displayName: "Tithe Distribution",
   pluralDisplayName: "Tithe Distributions",
-  description: "An on-chain record tracking the constitutional 10% Public-Fund tithe split from a settlement.",
+  description: "Record of the constitutional 10% tithe distribution routed through TitheRouter.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceSettlementId: str(),
-    titheAmountUsdc: dbl(),
     distributionTxHash: str(),
+    titheUsdc: dbl(),
+    publicFundAddress: str(),
+    isDistributed: bool(),
     distributedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkListingHasOffer = defineLink({
-  apiName: "listingHasOffer",
+export const linkHasPurchaseOffer = defineLink({
+  apiName: "hasPurchaseOffer",
   one: {
     object: objPropertyListing,
     metadata: {
-      apiName: "offers",
-      displayName: "offers",
-      pluralDisplayName: "offers",
+      apiName: "purchaseOffers",
+      displayName: "purchaseOffers",
+      pluralDisplayName: "purchaseOffers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPurchaseOffer,
     metadata: {
-      apiName: "listing",
-      displayName: "listing",
-      pluralDisplayName: "listing",
+      apiName: "parentListing",
+      displayName: "parentListing",
+      pluralDisplayName: "parentListing",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOfferHasSettlement = defineLink({
-  apiName: "offerHasSettlement",
-  one: {
-    object: objPurchaseOffer,
-    metadata: {
-      apiName: "settlements",
-      displayName: "settlements",
-      pluralDisplayName: "settlements",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEarnestDepositSettlement,
-    metadata: {
-      apiName: "offer",
-      displayName: "offer",
-      pluralDisplayName: "offer",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkListingHasLandRights = defineLink({
-  apiName: "listingHasLandRights",
+export const linkCoversLandRights = defineLink({
+  apiName: "coversLandRights",
   one: {
     object: objPropertyListing,
     metadata: {
@@ -258,17 +297,40 @@ export const linkListingHasLandRights = defineLink({
   toMany: {
     object: objLandRightsRecord,
     metadata: {
-      apiName: "listing",
-      displayName: "listing",
-      pluralDisplayName: "listing",
+      apiName: "parentListing",
+      displayName: "parentListing",
+      pluralDisplayName: "parentListing",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSettlementHasTitheDistribution = defineLink({
-  apiName: "settlementHasTitheDistribution",
+export const linkSettlesEarnestDeposit = defineLink({
+  apiName: "settlesEarnestDeposit",
+  one: {
+    object: objPurchaseOffer,
+    metadata: {
+      apiName: "earnestDepositSettlements",
+      displayName: "earnestDepositSettlements",
+      pluralDisplayName: "earnestDepositSettlements",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEarnestDepositSettlement,
+    metadata: {
+      apiName: "parentOffer",
+      displayName: "parentOffer",
+      pluralDisplayName: "parentOffer",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRoutesTithe = defineLink({
+  apiName: "routesTithe",
   one: {
     object: objEarnestDepositSettlement,
     metadata: {
@@ -281,26 +343,72 @@ export const linkSettlementHasTitheDistribution = defineLink({
   toMany: {
     object: objTitheDistribution,
     metadata: {
-      apiName: "settlement",
-      displayName: "settlement",
-      pluralDisplayName: "settlement",
+      apiName: "parentSettlement",
+      displayName: "parentSettlement",
+      pluralDisplayName: "parentSettlement",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "realEstateListingsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "realEstateListingsGovernedRecords",
+      displayName: "realEstateListingsGovernedRecords",
+      pluralDisplayName: "realEstateListingsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPropertyListing,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "realEstateListingsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "realEstateListingsDomainItems",
+      displayName: "realEstateListingsDomainItems",
+      pluralDisplayName: "realEstateListingsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPropertyListing,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreatePropertyListing = defineCreateObjectAction({
   objectType: objPropertyListing,
   apiName: "create-property-listing",
   displayName: "Create Property Listing",
-  description: "Creates a new property listing record in the ontology with initial asking price and area measurements.",
+  description: "Registers a new property listing with address, pricing, and area metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     listingTitle: reqStr(),
+    address: reqStr(),
     askingPriceUsdc: reqDbl(),
-    landAreaSquareMeters: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -313,51 +421,13 @@ export const actionSubmitPurchaseOffer = defineCreateObjectAction({
   objectType: objPurchaseOffer,
   apiName: "submit-purchase-offer",
   displayName: "Submit Purchase Offer",
-  description: "Submits a new purchase offer against a property listing, setting status to pending.",
+  description: "Submits a buyer's offer against a listed property with offer amount and earnest deposit.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     offerAmountUsdc: reqDbl(),
-    offerStatus: reqStr(),
-    submittedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAcceptOfferAndSettle = defineCreateObjectAction({
-  objectType: objEarnestDepositSettlement,
-  apiName: "accept-offer-and-settle",
-  displayName: "Accept Offer and Initiate Settlement",
-  description: "Accepts a pending offer and triggers on-chain earnest deposit settlement via TitheRouter on Base L2.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    depositAmountUsdc: reqDbl(),
-    settlementTxHash: reqStr(),
-    titheAmountUsdc: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDistributeTithe = defineCreateObjectAction({
-  objectType: objTitheDistribution,
-  apiName: "distribute-tithe",
-  displayName: "Distribute Constitutional Tithe",
-  description: "Executes the constitutional 10% Public-Fund tithe split from a confirmed settlement.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sourceSettlementId: reqStr(),
-    titheAmountUsdc: reqDbl(),
-    distributionTxHash: reqStr(),
+    earnestDepositUsdc: reqDbl(),
+    isAccepted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -370,13 +440,51 @@ export const actionRegisterLandRights = defineCreateObjectAction({
   objectType: objLandRightsRecord,
   apiName: "register-land-rights",
   displayName: "Register Land Rights",
-  description: "Registers or updates a land-rights attribution record linked to a property listing.",
+  description: "Initiates on-chain land-rights registration for a property parcel.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    rightsHolderId: reqStr(),
-    registrationDate: reqTs(),
-    isTransferable: reqBool(),
+    parcelId: reqStr(),
+    holderAddress: reqStr(),
+    registrationTxHash: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAcceptOfferAndSettle = defineCreateObjectAction({
+  objectType: objEarnestDepositSettlement,
+  apiName: "accept-offer-and-settle",
+  displayName: "Accept Offer and Settle",
+  description: "Accepts a purchase offer and triggers on-chain earnest-deposit settlement via ERC-4337.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    settlementTxHash: reqStr(),
+    settledAmountUsdc: reqDbl(),
+    titheAmountUsdc: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDistributeTithe = defineCreateObjectAction({
+  objectType: objTitheDistribution,
+  apiName: "distribute-tithe",
+  displayName: "Distribute Tithe",
+  description: "Routes the constitutional 10% tithe from a settlement to the Public-Fund treasury.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    distributionTxHash: reqStr(),
+    titheUsdc: reqDbl(),
+    publicFundAddress: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

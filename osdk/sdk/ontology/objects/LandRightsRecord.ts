@@ -17,23 +17,33 @@ import type {
 
 export namespace LandRightsRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTransferable'
-    | 'registrationDate'
-    | 'rightsHolderId'
-    | 'titleChainDepth'
+    | 'holderAddress'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
+    | 'parcelId'
+    | 'registeredAt'
+    | 'registrationTxHash'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly listing: $SingleLinkAccessor<PropertyListing>;
+    readonly parentListing: $SingleLinkAccessor<PropertyListing>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +77,45 @@ export namespace LandRightsRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsTransferable'
+     *   display name: 'HolderAddress'
      */
-    readonly isTransferable: $PropType['boolean'] | undefined;
+    readonly holderAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'IsRegistered'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RightsHolderId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rightsHolderId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitleChainDepth'
+     *   display name: 'ParcelId'
      */
-    readonly titleChainDepth: $PropType['integer'] | undefined;
+    readonly parcelId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTxHash'
+     */
+    readonly registrationTxHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface LandRightsRecord extends $ObjectTypeDefinition {
     strictProps: LandRightsRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LandRightsRecord';
-    description: 'An AT PDS record documenting land-rights attribution and title history for a property.';
+    description: 'On-chain land-rights registration record tied to a specific property parcel.';
     displayName: 'Land Rights Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface LandRightsRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      listing: $ObjectMetadata.Link<PropertyListing, false>;
+      parentListing: $ObjectMetadata.Link<PropertyListing, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +218,45 @@ export interface LandRightsRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTransferable'
+       *   display name: 'HolderAddress'
        */
-      isTransferable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      holderAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'IsRegistered'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RightsHolderId'
+       *   display name: 'OntologyVerificationState'
        */
-      rightsHolderId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitleChainDepth'
+       *   display name: 'ParcelId'
        */
-      titleChainDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      parcelId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTxHash'
+       */
+      registrationTxHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
